@@ -7,6 +7,19 @@ import random
 import time
 import json
 import re
+
+from telethon.errors import MessageNotModifiedError
+
+async def safe_edit(event, *args, **kwargs):
+    """event.edit that ignores Telegram's "message not modified" error."""
+    try:
+        return await event.edit(*args, **kwargs)
+    except MessageNotModifiedError:
+        try:
+            await event.answer()
+        except Exception:
+            pass
+
 from datetime import datetime, timedelta
 
 API_ID = 35476750
@@ -919,7 +932,7 @@ async def show_commands_callback(event):
 🔑 Kᴇʏ Sʏsᴛᴇᴍ
 └─ <code>/redeem Kᴇʏ</code> → Rᴇᴅᴇᴇᴍ a pʀᴇᴍɪᴜᴍ kᴇʏ """
     buttons = [[Button.inline(" Bᴀᴄᴋ", b"main_menu", style="danger", icon=5445365692004071819)]]
-    await event.edit(premium_emoji(commands_text), buttons=buttons, parse_mode='html')
+    await safe_edit(event, premium_emoji(commands_text), buttons=buttons, parse_mode='html')
 
 @bot.on(events.CallbackQuery(data=b"admin_panel"))
 async def admin_panel_callback(event):
@@ -960,7 +973,7 @@ async def admin_panel_callback(event):
 ├─ <code>/sethits cʜᴀɴɴᴇʟ_id</code> → Sᴇᴛ hɪᴛs cʜᴀɴɴᴇʟ
 └─ <code>/hits</code> → Tᴏɢɢʟᴇ hɪᴛs oɴ/oғғ"""
     buttons = [[Button.inline(" Bᴀᴄᴋ", b"main_menu", style="danger", icon=5445365692004071819)]]
-    await event.edit(premium_emoji(admin_text), buttons=buttons, parse_mode='html')
+    await safe_edit(event, premium_emoji(admin_text), buttons=buttons, parse_mode='html')
 
 @bot.on(events.CallbackQuery(data=b"main_menu"))
 async def main_menu_callback(event):
@@ -974,7 +987,7 @@ async def tools_menu_callback(event):
 ├─ <code>/split</code> → Sᴘʟɪᴛ cᴀʀᴅs iɴᴛᴏ pᴀʀᴛs
 └─ <code>/merge</code> → Mᴇʀɢᴇ mᴜʟᴛɪᴘʟᴇ fɪʟᴇs"""
     buttons = [[Button.inline("Pᴀɢᴇ 2", b"tools_menu_page2", style="primary", icon=5445350109862720603)]]
-    await event.edit(premium_emoji(tools_text), buttons=buttons, parse_mode='html')
+    await safe_edit(event, premium_emoji(tools_text), buttons=buttons, parse_mode='html')
 
 @bot.on(events.CallbackQuery(data=b"tools_menu_page2"))
 async def tools_menu_page2_callback(event):
@@ -984,7 +997,7 @@ async def tools_menu_page2_callback(event):
 ├─ <code>/sk</code> → Sᴛʀɪᴘᴇ Kᴇʏ Cʜᴇᴄᴋ
 └─ <code>/gen</code> → Gᴇɴᴇʀᴀᴛᴇ cᴀʀᴅs"""
     buttons = [[Button.inline("Pᴀɢᴇ 1", b"tools_menu", style="primary"), Button.inline("Pᴀɢᴇ 3", b"tools_menu_page3", style="primary")]]
-    await event.edit(premium_emoji(tools_text), buttons=buttons, parse_mode='html')
+    await safe_edit(event, premium_emoji(tools_text), buttons=buttons, parse_mode='html')
 
 @bot.on(events.CallbackQuery(data=b"tools_menu_page3"))
 async def tools_menu_page3_callback(event):
@@ -995,7 +1008,7 @@ async def tools_menu_page3_callback(event):
 ├─ <code>/scg</code> → Sᴄᴀɴ Sɪᴛᴇ
 └─ <code>/iban</code> → IBAN Vᴀʟɪᴅᴀᴛᴏʀ"""
     buttons = [[Button.inline("Pᴀɢᴇ 2", b"tools_menu_page2", style="primary")], [Button.inline("Bᴀᴄᴋ", b"main_menu", style="danger")]]
-    await event.edit(premium_emoji(tools_text), buttons=buttons, parse_mode='html')
+    await safe_edit(event, premium_emoji(tools_text), buttons=buttons, parse_mode='html')
 
 @bot.on(events.CallbackQuery(pattern=rb"price_fltr:(\d+):(\d+)"))
 async def price_filter_callback(event):
