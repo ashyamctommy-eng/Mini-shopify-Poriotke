@@ -13,7 +13,7 @@ API_ID = 38807471
 API_HASH = '9bbfb9efe1a47596cf7f1b20017f5dc6'
 BOT_TOKEN = '8814431689:AAFdZVq3P9TZvM3eXXUCcaneSXohpXosWF0'
 ADMIN_ID = [5541778617]
-CHECKER_API_URL = 'http://85.90.216.140//shopify_parallel'
+CHECKER_API_URL = 'http://169.58.11.233:5001/shopify'
 
 PREMIUM_USERS_FILE = "premium_users.txt"
 SITES_FILE = 'sites.txt'
