@@ -305,7 +305,7 @@ async def send_hit_to_channel(card, status, response, gateway, price):
 🛒 Gᴀᴛᴇᴡᴀʏ {gateway}
 📝 {response[:45]}
 ⏱️ {time_str}
-🍑 <a href='tg://user?id=8978049174'>Aꜰᴜᴏɴᴀ</a>""")
+🍑 <a href='tg://user?id=8497942639'>**PoriotKE**</a>""")
         sent_msg = await bot.send_message(abs(HITS_CHANNEL_ID), msg, parse_mode='html')
         if should_pin:
             try:
