@@ -9,10 +9,10 @@ import json
 import re
 from datetime import datetime, timedelta
 
-API_ID = 38807471
-API_HASH = '9bbfb9efe1a47596cf7f1b20017f5dc6'
-BOT_TOKEN = '8814431689:AAFdZVq3P9TZvM3eXXUCcaneSXohpXosWF0'
-ADMIN_ID = [5541778617]
+API_ID = 35476750
+API_HASH = 'd58c56fba346ef866a25fce0ede1034b'
+BOT_TOKEN = '9232755850:AAE2MNi0TnAsSO-VYME8J9By2Kqxg1KEsJg'
+ADMIN_ID = [8497942639]
 CHECKER_API_URL = 'http://169.58.11.233:5001/shopify'
 
 PREMIUM_USERS_FILE = "premium_users.txt"
